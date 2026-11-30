@@ -129,7 +129,7 @@ Busca en todo el proyecto `[` y `TU-USUARIO`:
    git push -u origin main
    ```
 3. En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama `main`, carpeta `/ (root)`. Guarda.
-4. En 1-2 minutos la web estará en `https://lsd1091.github.io/AlfombrArte/`.
+4. En 1-2 minutos la web estará en `https://trufing.es/`.
 5. Cada vez que hagas `git push`, se vuelve a publicar sola.
 
 **Dominio propio.** Cuando compres el dominio (p. ej. `trufing.es`):
