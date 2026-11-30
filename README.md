@@ -149,7 +149,22 @@ En https://supabase.com/dashboard → proyecto **AlfombrArte**:
 - **Table Editor → solicitudes**: todas las solicitudes. La columna `estado` empieza en `nueva`; puedes cambiarla a mano (`en_revision`, `presupuestada`, `aceptada`…). Las columnas `presupuesto_cents`, `senal_cents`, `notas_internas`, etc. son para tu uso interno.
 - **Storage → imagenes-clientes**: las imágenes, en una carpeta con el mismo `id` de la solicitud (`imagen_path`).
 
-Supabase no avisa de las solicitudes nuevas. Mientras no se añada un aviso por email (Edge Function + Resend), revisa el panel a diario.
+### Aviso por email
+
+Cada solicitud nueva envía un email con todos los datos (y un enlace a la imagen, válido 7 días). Responder a ese email escribe directamente al cliente.
+
+- Funciona así: trigger `solicitudes_aviso_email` → Edge Function `aviso-solicitud` (`supabase/functions/aviso-solicitud/`) → Resend.
+- Secretos en **Supabase → Edge Functions → Secrets**:
+  - `RESEND_API_KEY` (obligatorio).
+  - `AVISO_DESTINO`: a qué email llegan los avisos. Si no existe, `lsd1091@gmail.com`.
+  - `AVISO_REMITENTE`: desde qué dirección se envían. Si no existe, `Trufing <onboarding@resend.dev>`.
+- **Cambiar el email que recibe los avisos**: mientras el remitente sea `onboarding@resend.dev`, Resend solo entrega al email con el que se creó la cuenta de Resend. Para enviar a otra dirección, verifica el dominio en Resend (**Domains → Add domain**, con los registros DNS que indica), crea `AVISO_REMITENTE` (p. ej. `Trufing <avisos@trufing.es>`) y después `AVISO_DESTINO`. No hace falta tocar código.
+- El email de contacto que aparece en la web es independiente: cambiarlo no afecta a los avisos.
+- Si un aviso no llega: **Edge Functions → aviso-solicitud → Logs**, o en SQL `select * from net._http_response order by created desc limit 5;`.
+
+### Que el proyecto no se pause
+
+El plan gratuito pausa el proyecto tras ~7 días sin uso (y entonces el formulario falla). La tarea `.github/workflows/latido-supabase.yml` llama a la función `latido()` cada 3 días para evitarlo. Si falla, GitHub avisa por email; reactiva el proyecto en el panel de Supabase y lánzala a mano en **Actions → Latido Supabase → Run workflow**.
 
 ### Seguridad
 

@@ -1,6 +1,5 @@
 -- Trufing · Aviso por email de cada solicitud nueva
--- PENDIENTE: aplicar cuando RESEND_API_KEY esté en Supabase → Edge Functions → Secrets
--- y la función supabase/functions/aviso-solicitud esté desplegada.
+-- Aplicada el 2026-11-30 (requiere RESEND_API_KEY en Supabase → Edge Functions → Secrets)
 -- El rol anónimo sigue pudiendo solo INSERTAR en solicitudes.
 
 -- Llamadas HTTP desde la base de datos (asíncronas: no frenan el envío del formulario)
