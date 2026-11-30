@@ -1,0 +1,25 @@
+# Llama a Supabase cada 3 días para que el plan gratuito no pause el proyecto
+# por inactividad (lo pausa tras ~7 días sin uso y el formulario deja de funcionar).
+name: Latido Supabase
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"   # cada 3 días a las 06:17 UTC
+  workflow_dispatch:          # también se puede lanzar a mano desde la pestaña Actions
+
+jobs:
+  latido:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar la base de datos
+        env:
+          URL: https://lsvhkqqqribpdqqcxgwt.supabase.co
+          CLAVE: sb_publishable_quoyp-ubNnfMF63zpXSPxg_qtMeT5DA   # clave PUBLICABLE (la misma que está en la web)
+        run: |
+          codigo=$(curl -s -o respuesta.txt -w "%{http_code}" -X POST "$URL/rest/v1/rpc/latido" \
+            -H "apikey: $CLAVE" -H "Content-Type: application/json" -d '{}')
+          echo "HTTP $codigo: $(cat respuesta.txt)"
+          if [ "$codigo" != "200" ]; then
+            echo "::error::Supabase no responde (HTTP $codigo). Puede que el proyecto esté pausado: reactívalo en el panel de Supabase."
+            exit 1
+          fi
