@@ -5,8 +5,8 @@
 // Secretos (Supabase → Edge Functions → Secrets):
 //   RESEND_API_KEY   obligatorio
 //   AVISO_DESTINO    opcional, por defecto lsd1091@gmail.com
-//   AVISO_REMITENTE  opcional, por defecto "Trufing <onboarding@resend.dev>"
-//                    (cambiarlo cuando el dominio propio esté verificado en Resend)
+//   AVISO_REMITENTE  opcional, por defecto "Trufing <avisos@trufing.es>"
+//                    (trufing.es verificado en Resend el 2026-12-01)
 //
 // No requiere JWT: solo recibe el id y, para evitar abusos, únicamente avisa
 // una vez por solicitud y solo si se creó hace menos de 10 minutos.
@@ -81,7 +81,7 @@ ${enlaceImagen ? `<p style="margin:18px 0"><a href="${esc(enlaceImagen)}" style=
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: Deno.env.get("AVISO_REMITENTE") ?? "Trufing <onboarding@resend.dev>",
+      from: Deno.env.get("AVISO_REMITENTE") ?? "Trufing <avisos@trufing.es>",
       to: [Deno.env.get("AVISO_DESTINO") ?? "lsd1091@gmail.com"],
       reply_to: s.email,
       subject: `Nueva solicitud: ${s.nombre} · ${TIPOS[s.tipo] ?? s.tipo} · ${medida}`,

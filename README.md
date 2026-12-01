@@ -157,8 +157,8 @@ Cada solicitud nueva envía un email con todos los datos (y un enlace a la image
 - Secretos en **Supabase → Edge Functions → Secrets**:
   - `RESEND_API_KEY` (obligatorio).
   - `AVISO_DESTINO`: a qué email llegan los avisos. Si no existe, `lsd1091@gmail.com`.
-  - `AVISO_REMITENTE`: desde qué dirección se envían. Si no existe, `Trufing <onboarding@resend.dev>`.
-- **Cambiar el email que recibe los avisos**: mientras el remitente sea `onboarding@resend.dev`, Resend solo entrega al email con el que se creó la cuenta de Resend. Para enviar a otra dirección, verifica el dominio en Resend (**Domains → Add domain**, con los registros DNS que indica), crea `AVISO_REMITENTE` (p. ej. `Trufing <avisos@trufing.es>`) y después `AVISO_DESTINO`. No hace falta tocar código.
+  - `AVISO_REMITENTE`: desde qué dirección se envían. Si no existe, `Trufing <avisos@trufing.es>`.
+- **Cambiar el email que recibe los avisos**: crea el secreto `AVISO_DESTINO` con la nueva dirección. No hace falta tocar código. El dominio trufing.es está verificado en Resend (región Irlanda) desde el 2026-12-01 con los registros DNS `resend._domainkey` (TXT), `send` y `rsend` (CNAME) y `_dmarc` (TXT) en DonDominio: no los borres o los avisos dejarán de salir.
 - El email de contacto que aparece en la web es independiente: cambiarlo no afecta a los avisos.
 - Si un aviso no llega: **Edge Functions → aviso-solicitud → Logs**, o en SQL `select * from net._http_response order by created desc limit 5;`.
 
