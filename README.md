@@ -187,15 +187,20 @@ Ya hecho en la web:
 
 - Una página estática por alfombra (`alfombras/<id>/`) con título, descripción, canonical, Open Graph y datos estructurados `Product` y `BreadcrumbList`.
 - Tarjetas del catálogo e Inicio en el HTML (Google ve los enlaces sin ejecutar JavaScript).
-- Páginas para búsquedas concretas: `alfombras-con-logo.html` y `alfombras-infantiles.html`, con preguntas frecuentes marcadas como `FAQPage`.
+- Páginas para búsquedas concretas, con preguntas frecuentes marcadas como `FAQPage`:
+  - `alfombras-con-logo.html` y `alfombras-infantiles.html`.
+  - `alfombras-mascotas.html` («alfombra de mi perro/gato»).
+  - `precios.html` («cuánto cuesta una alfombra personalizada»). **La tabla de precios «desde» está en este archivo**: si cambiáis precios, editadla ahí y revisad que los «desde» del catálogo (`precio_desde` en `data/catalogo.json`) no queden por debajo.
+  - `alfombras-tufting-zaragoza.html` (búsquedas locales).
+  - `que-es-el-tufting.html` (guía; capta búsquedas generales de «tufting»).
 - `Organization` en Inicio, `sitemap.xml` completo y `robots.txt`.
 - Imágenes WebP con `srcset`, medidas y `alt` descriptivos.
 
 Pendiente (lo tenéis que hacer vosotros):
 
-1. **Dominio propio** y `tools/cambiar-dominio.ps1` (ver «Desplegar»).
-2. **Google Search Console** (https://search.google.com/search-console): añade una propiedad de tipo *Dominio* con el nuevo dominio, verifícala con el registro TXT que te da Google en el DNS y envía `sitemap.xml` en **Sitemaps**. Revisa ahí cada semana **Páginas** (qué se indexa) y **Rendimiento** (qué búsquedas os traen).
-3. **Perfil de Empresa en Google** (https://business.google.com): categoría «Tienda de alfombras» o «Fabricante de alfombras», zona de servicio España, web, teléfono, horario y fotos reales del taller y de alfombras. Pide a los clientes que dejen su opinión allí.
+1. Hecho el 2026-12-01: dominio trufing.es, Search Console (propiedad de dominio, sitemap enviado) y Perfil de Empresa en Google (Fabricante de alfombras + Tienda de alfombras, zona Zaragoza y España, sin dirección ni teléfono públicos). Falta que Google verifique el perfil.
+2. **Search Console**: revisad cada semana **Páginas** (qué se indexa) y **Rendimiento** (qué búsquedas os traen).
+3. **Reseñas** en el Perfil de Empresa: pedid una a cada cliente.
 4. **Datos registrales** (Registro Mercantil de Zaragoza: tomo, folio, hoja) en el aviso legal; CIF y domicilio ya están.
 5. **Redes sociales**: cuando haya Instagram o TikTok, añádelos en `sameAs` del JSON-LD de `index.html` y en el pie.
-6. **Fotos reales** del taller (Cómo trabajamos y Sobre nosotros) y más fotos y medidas en cada alfombra.
+6. **Fotos reales** del taller (Cómo trabajamos y Sobre nosotros), de alfombras de mascotas y más fotos y medidas en cada alfombra.
